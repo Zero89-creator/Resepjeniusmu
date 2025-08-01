@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="id">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Website Resep Mewah</title>
+		
+		<!-- Tambahkan tepat di dalam <body> sebelum <div id="loading"> -->
+<div style="text-align: center; padding: 15px; background: #eee;">
+    <label>
+        <input type="radio" name="mode" onchange="setTheme('light')" checked>
+        Light Mode
+    </label>
+    <label style="margin-left: 15px;">
+        <input type="radio" name="mode" onchange="setTheme('dark')">
+        Night Mode
+    </label>
+</div>
+		<style>
+		.dark-mode {
+	background: #1c1c1c;
+	color: #000;
+}
+
+.dark-mode header {
+	background-color: #000;
+	color: #ff4d4d;
+}
+
+.dark-mode .resep-card {
+	background-color: #333;
+	color: white;
+	box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .notif {
+	background-color: #444;
+	color: #eee;
+}
+
+.dark-mode .footer {
+	color: #ddd;
+	background-color: #111;
+}
+
+.dark-mode #detailPage {
+	background-color: #2a2a2a;
+	color: white;
+}
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				margin: 0;
+				font-family: "Segoe UI", sans-serif;
+				background: linear-gradient(to right, #fdfcfb, #fbf74f);
+			}
+			header {
+				background-color: black;
+				color: red;
+				padding: 20px;
+				text-align: center;
+				font-size: 30px;
+				font-weight: bold;
+				position: sticky;
+				top: 0;
+				z-index: 1000;
+			}
+			.container {
+				padding: 20px;
+				text-align: center;
+			}
+			.resep-card {
+				background-color: white;
+				border-radius: 16px;
+				padding: 15px;
+				width: 260px;
+				box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+				margin: 20px auto;
+				transition: transform 0.3s ease;
+				cursor: pointer;
+			}
+			.resep-card:hover {
+				transform: scale(1.02);
+			}
+			.resep-card img {
+				width: 100%;
+				border-radius: 12px;
+			}
+			.judul-resep {
+				font-size: 18px;
+				font-weight: bold;
+				margin: 10px 0;
+			}
+			.notif {
+				background-color: #ffeaa7;
+				color: #2d3436;
+				padding: 15px;
+				margin: 20px auto;
+				border-radius: 12px;
+				width: 90%;
+				max-width: 500px;
+				box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+				font-size: 16px;
+			}
+			.footer {
+				text-align: center;
+				padding: 20px;
+				font-size: 14px;
+				color: black;
+			}
+
+			#loading {
+				position: fixed;
+				top: 0;
+				left: 0;
+				right: 0;
+				bottom: 0;
+				background: grey;
+				display: none;
+				justify-content: center;
+				align-items: center;
+				z-index: 9999;
+				flex-direction: column;
+			}
+
+			#loading img {
+				width: 120px;
+				animation: rotate 2s linear infinite;
+			}
+
+			@keyframes rotate {
+				0% {
+					transform: rotate(0deg);
+				}
+				100% {
+					transform: rotate(360deg);
+				}
+			}
+
+			#detailPage {
+				display: none;
+				padding: 20px;
+				background-color: #ffffff;
+				margin: 20px;
+				border-radius: 16px;
+				box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+			}
+
+			/* Tombol animasi gaya hover */
+			.back-button {
+				position: relative;
+				background: none;
+				border: none;
+				color: #cdb30eff;
+				font-size: 16px;
+				cursor: pointer;
+				padding: 12px 24px;
+				font-weight: bold;
+				overflow: hidden;
+			}
+
+			.back-button::before,
+			.back-button::after,
+			.back-button span::before,
+			.back-button span::after {
+				content: "";
+				position: absolute;
+				width: 10px;
+				height: 10px;
+				background: transparent;
+				border: 2px solid skyblue;
+				transition: all 0.3s ease;
+			}
+
+			.back-button::before {
+				top: 1px;
+				left: 3px;
+				border-bottom: none;
+				border-right: none;
+			}
+			.back-button::after {
+				top: 0;
+				right: 0;
+				border-bottom: none;
+				border-left: none;
+			}
+			.back-button span::before {
+				bottom: 0;
+				left: 0;
+				border-top: none;
+				border-right: none;
+			}
+			.back-button span::after {
+				bottom: 0;
+				right: 0;
+				border-top: none;
+				border-left: none;
+			}
+
+			.back-button:hover::before,
+			.back-button:hover::after,
+			.back-button:hover span::before,
+			.back-button:hover span::after {
+				width: 100%;
+				height: 100%;
+			}
+		</style>
+	</head>
+	<body>
+		<div id="loading">
+			<img src="P1.jpg" alt="Loading ulekan" />
+			<p>Memuat resep...</p>
+		</div>
+
+		<header>RESEP JENIUS</header>
+
+		<div class="container" id="mainContent">
+			<div class="resep-card" onclick="bukaResep()">
+				<img src="P2.jpg" alt="Resep Ayam Geprek" />
+				<div class="judul-resep">Ayam Geprek</div>
+			</div>
+
+			<div class="notif">
+				Ingin menambahkan resep ke website ini? Silakan hubungi Admin
+				via WhatsApp: <strong>+62 822-3169-0206</strong>
+			</div>
+		</div>
+
+		<!-- Detail resep -->
+		<div id="detailPage">
+			<h2>Ayam Geprek Ala Rumahan</h2>
+			<p>
+				<strong>●Sejarah:</strong> Ayam Geprek adalah hidangan populer
+				Indonesia yang pertama kali dikenal di Yogyakarta. Ini merupakan
+				kombinasi antara ayam goreng tepung dan sambal ulek khas yang
+				diuleg langsung di atas ayamnya.
+			</p>
+
+			<p><strong>•Bahan-Bahan Sambal Geprek:</strong></p>
+			<ul>
+
+<p>- 10 buah cabe rawit</p>
+
+
+<p>- 5 buah cabe merah</p>
+
+
+<p>- 2 siung bawang putih</p>
+
+
+<p>- 1/2 sendok teh garam</p>
+
+
+<p>- 1/4 sendok teh gula pasir</p>
+
+
+<p>- 1/4 sendok teh terasi</p>
+</ul>
+
+     <strong>•Bahan Bahan Ayam goreng</strong>
+     Resep Ayam Geprek adalah sebagai berikut:
+
+Bahan-bahan:
+
+<p>- 500 gram ayam fillet (dada atau paha)</p>
+
+
+<p>- 1/2 sendok teh garam</p>
+
+
+<p>- 1/4 sendok teh merica bubuk</p>
+
+
+
+<p>- 1/4 sendok teh kunyit bubuk</p>
+
+
+<p>- 2 sendok makan tepung terigu</p>
+
+
+<p>- 1 sendok makan tepung beras</p>
+
+
+<p>- 1/2 sendok makan tepung maizena</p>
+
+
+<p>- 1/2 sendok teh baking powder</p>
+
+
+<p>- 1/4 sendok teh garam</p>
+
+
+<p>- 1/4 sendok teh merica bubuk</p>
+
+
+<p>- 2 butir telur</p>
+
+
+<p>- Minyak goreng untuk menggoreng</p>
+
+
+<p>- Sambal geprek</p>
+     
+			<p><strong>•Cara Membuat ayam:</strong></p>
+			<ol>
+				<li>
+ <p>Marinasi ayam: Campurkan ayam dengan garam, merica bubuk, bawang putih bubuk, dan kunyit bubuk. Aduk rata dan diamkan selama 30 menit.</p>
+<p>2. Buat adonan tepung: Campurkan tepung terigu, tepung beras, tepung maizena, baking powder, garam, dan merica bubuk. Aduk rata.</p>
+<p>3. Celupkan ayam ke dalam telur: Celupkan ayam yang telah dimarinasi ke dalam telur yang telah dikocok.</p>
+<p>4. Baluri ayam dengan adonan tepung: Baluri ayam dengan adonan tepung hingga rata</p>
+<p>5. Goreng ayam: Goreng ayam dalam minyak goreng yang telah dipanaskan hingga golden brown. Angkat dan tiriskan.</p>
+<p>6. Buat sambal geprek: Ulek cabe rawit, cabe merah, bawang putih, garam, gula pasir, dan terasi hingga halus.</p>
+<p>7. Geprek ayam: Geprek ayam yang telah digoreng dengan sambal geprek hingga rata.</p>
+<p>8. Sajikan: Sajikan ayam geprek dengan nasi hangat atau sebagai hidangan utama.</p>
+			</ol>
+			<strong>
+			  •cara membuat Sambal Geprek</strong>
+			<p>1.Siapkan Semua Bahan-Bahan Ayam Geprek</p>
+			<p>2.Potong Kecil Kecil cabe rawit,cabe merah,dan bawang putih</p>
+			<p>3.Setelah Dipotong Potong Pindahkan Ke cobek setelah itu Berikan 1/2 sendok teh garam, 1/4 gula pasir, 1/4 Terasi</p>
+			<p>4.ulek semua bahan bahan yang disebutkan sampai halus dan siram dengan minyak panas</p>
+			<p>5.Berikan nasi, ayam yang telah di geprek dari sambal,Lalapan (opsional), dan juga kerupuk (opsional)</p>
+			<h3>6.AYAM GEPREK NIKMAT SIAP UNTUK DISAJIKAN</h3>
+
+			<button class="back-button" onclick="kembaliKeHome()">
+				<span>Kembali</span>
+			</button>
+		</div>
+
+		<div class="footer">
+			&copy; 2025 Website Resep Jenius. All rights reserved.
+		</div>
+
+		<script>
+			function bukaResep() {
+				document.getElementById("loading").style.display = "flex";
+				document.getElementById("mainContent").style.display = "none";
+				setTimeout(() => {
+					document.getElementById("loading").style.display = "none";
+					document.getElementById("detailPage").style.display =
+						"block";
+				}, 3000);
+			}
+
+			function kembaliKeHome() {
+				document.getElementById("detailPage").style.display = "none";
+				document.getElementById("mainContent").style.display = "block";
+			}
+			function setTheme(mode) {
+	const body = document.body;
+	if (mode === "dark") {
+		body.classList.add("dark-mode");
+	} else {
+		body.classList.remove("dark-mode");
+	}
+}
+		</script>
+	</body>
+</html>
